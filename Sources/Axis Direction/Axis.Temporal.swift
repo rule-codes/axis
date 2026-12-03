@@ -1,9 +1,9 @@
 #if Direction
-public import Axis
-public import Direction
+    public import Axis
+    public import Direction
 
-extension Axis where N == 4 {
+    extension Axis where N == 4 {
 
-    public typealias Temporal = Direction::Temporal
-}
+        public typealias Temporal = Direction::Temporal
+    }
 #endif

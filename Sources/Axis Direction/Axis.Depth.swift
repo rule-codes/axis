@@ -1,9 +1,9 @@
 #if Direction
-public import Axis
-public import Direction
+    public import Axis
+    public import Direction
 
-extension Axis where N == 3 {
+    extension Axis where N == 3 {
 
-    public typealias Depth = Direction::Depth
-}
+        public typealias Depth = Direction::Depth
+    }
 #endif
