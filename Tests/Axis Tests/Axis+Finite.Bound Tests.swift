@@ -10,8 +10,8 @@ extension `Axis+Finite.Bound Tests` {
     struct `Axis Finite Integration` {
         @Test
         func `finite bound matches axis dimension`() {
-            #expect(Axis<3>.finiteBound == Finite.Bound<3>())
-            #expect(Axis<4>.finiteBound == Finite.Bound<4>())
+            #expect(Axis<3>.bound == Finite.Bound<3>())
+            #expect(Axis<4>.bound == Finite.Bound<4>())
         }
 
         @Test

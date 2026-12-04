@@ -11,14 +11,9 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Axis", targets: ["Axis"]),
-        .library(name: "Axis Direction", targets: ["Axis Direction"]),
-    ],
-    traits: [
-        .trait(name: "Direction", description: "Direction integration"),
+        .library(name: "Axis", targets: ["Axis"])
     ],
     dependencies: [
-
         .package(
             url: "https://github.com/rule-codes/cardinal",
             branch: "main"
@@ -31,7 +26,6 @@ let package = Package(
             url: "https://github.com/rule-codes/ordinal",
             branch: "main"
         ),
-        .package(url: "https://github.com/rule-codes/direction", branch: "main"),
     ],
     targets: [
         .target(
@@ -43,7 +37,6 @@ let package = Package(
             ],
             path: "Sources/Axis"
         ),
-
         .testTarget(
             name: "Axis Tests",
             dependencies: [
@@ -53,21 +46,6 @@ let package = Package(
                 .product(name: "Ordinal", package: "ordinal"),
             ],
             path: "Tests/Axis Tests"
-        ),
-        .target(
-            name: "Axis Direction",
-            dependencies: [
-                .target(name: "Axis"),
-                .product(name: "Direction", package: "direction"),
-            ]
-        ),
-        .testTarget(
-            name: "Axis Direction Tests",
-            dependencies: [
-                .target(name: "Axis Direction"),
-                .target(name: "Axis"),
-                .product(name: "Direction", package: "direction"),
-            ]
         ),
     ],
     swiftLanguageModes: [.v6]

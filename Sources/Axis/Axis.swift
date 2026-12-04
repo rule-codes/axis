@@ -1,16 +1,21 @@
+public import Finite
+public import Ordinal
+
 public struct Axis<let N: Int>: Hashable, Comparable, Sendable {
 
     public let underlying: Int
 
     @inlinable
-    public init(_ underlying: Int) throws(Self.Error) {
-        guard underlying >= 0, underlying < N else { throw .outOfBounds(underlying) }
+    public init<Index: BinaryInteger>(_ index: Index) throws(Self.Error) {
+        guard let underlying = Int(exactly: index), underlying >= 0, underlying < N else {
+            throw .outOfBounds(Int(clamping: index))
+        }
         self.underlying = underlying
     }
 
     @inlinable
-    public init(_unchecked: Void, _ underlying: Int) {
-        self.underlying = underlying
+    public init<Index: BinaryInteger>(_unchecked: Void, _ index: Index) {
+        self.underlying = Int(truncatingIfNeeded: index)
     }
 }
 
@@ -44,6 +49,17 @@ extension Axis {
     @inlinable
     public func hash(into hasher: inout Hasher) {
         hasher.combine(underlying)
+    }
+}
+
+extension Axis {
+    @inlinable
+    public static var bound: Finite.Bound<N> { Finite.Bound() }
+
+    @inlinable
+    public init?(ordinal: Ordinal) {
+        guard N > 0, ordinal.rawValue < UInt(N) else { return nil }
+        self.init(_unchecked: (), ordinal.rawValue)
     }
 }
 

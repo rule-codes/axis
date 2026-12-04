@@ -30,6 +30,17 @@ extension `Axis validation Tests` {
             #expect(try JSONDecoder().decode(Axis<3>.self, from: data) == axis)
         }
 
+        @Test func `Construction accepts any integer type`() throws {
+            #expect(try Axis<3>(UInt8(2)) == .tertiary)
+            #expect(try Axis<3>(Int64(0)) == .primary)
+            #expect(throws: Axis<3>.Error.outOfBounds(3)) {
+                try Axis<3>(UInt16(3))
+            }
+            #expect(throws: Axis<3>.Error.outOfBounds(Int.max)) {
+                try Axis<3>(UInt.max)
+            }
+        }
+
         @Test func `Errors belong to the axis dimension`() {
             let two: any Swift::Error = Axis<2>.Error.outOfBounds(3)
             let three: any Swift::Error = Axis<3>.Error.outOfBounds(3)

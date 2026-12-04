@@ -12,6 +12,6 @@ extension Axis::Axis: Finite::Finite.Enumerable {
 
     @inlinable
     public init(_unchecked: Void, ordinal: Ordinal::Ordinal) {
-        self.init(_unchecked: (), Int(bitPattern: ordinal.rawValue))
+        self.init(_unchecked: (), ordinal.rawValue)
     }
 }
