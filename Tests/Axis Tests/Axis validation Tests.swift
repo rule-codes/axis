@@ -1,15 +1,16 @@
 import Axis
 import Foundation
+import Ordinal
 import Testing
 
 enum `Axis validation Tests` {}
 
 extension `Axis validation Tests` {
     @Suite struct `Axis validation preserves the dimension` {
-        @Test(arguments: [Int.min, -1, 0, 1, Int.max])
-        func `Zero dimensions have no valid axis`(index: Int) {
-            #expect(throws: Axis<0>.Error.outOfBounds(index)) {
-                try Axis<0>(index)
+        @Test(arguments: [UInt(0), 1, UInt(Int.max), UInt.max])
+        func `Zero dimensions have no valid axis`(index: UInt) {
+            #expect(throws: Axis<0>.Error.outOfBounds(Int(clamping: index))) {
+                try Axis<0>(Ordinal(index))
             }
             #expect(Axis<0>.count == 0)
             #expect(Array(Axis<0>.allCases).isEmpty)
@@ -23,21 +24,23 @@ extension `Axis validation Tests` {
             }
         }
 
-        @Test(arguments: [0, 1, 2])
-        func `Decoding preserves a valid axis`(index: Int) throws {
-            let axis = try Axis<3>(index)
+        @Test(arguments: [UInt(0), 1, 2])
+        func `Decoding preserves a valid axis`(index: UInt) throws {
+            let axis = try Axis<3>(Ordinal(index))
             let data = try JSONEncoder().encode(axis)
             #expect(try JSONDecoder().decode(Axis<3>.self, from: data) == axis)
         }
 
-        @Test func `Construction accepts any integer type`() throws {
-            #expect(try Axis<3>(UInt8(2)) == .tertiary)
-            #expect(try Axis<3>(Int64(0)) == .primary)
+        @Test func `Construction takes an ordinal or an integer literal`() throws {
+            let position: Ordinal = 2
+            #expect(try Axis<3>(position) == .tertiary)
+            #expect(try Axis<3>(0) == .primary)
+            #expect(try Axis<3>(.zero) == .primary)
             #expect(throws: Axis<3>.Error.outOfBounds(3)) {
-                try Axis<3>(UInt16(3))
+                try Axis<3>(3)
             }
             #expect(throws: Axis<3>.Error.outOfBounds(Int.max)) {
-                try Axis<3>(UInt.max)
+                try Axis<3>(Ordinal(UInt.max))
             }
         }
 

@@ -12,6 +12,12 @@ extension Axis::Axis: Finite::Finite.Enumerable {
 
     @inlinable
     public init(_unchecked: Void, ordinal: Ordinal::Ordinal) {
-        self.init(_unchecked: (), ordinal.rawValue)
+        self.underlying = Int(truncatingIfNeeded: ordinal.rawValue)
+    }
+
+    @available(*, deprecated, message: "rewrite: Axis.init(_unchecked: (), ordinal: Ordinal(UInt(bitPattern: $1)))")
+    @inlinable
+    public init(_unchecked: Void, _ underlying: Int) {
+        self.init(_unchecked: (), ordinal: Ordinal::Ordinal(UInt(bitPattern: underlying)))
     }
 }

@@ -1,4 +1,5 @@
 import Axis
+import Ordinal
 import Testing
 
 enum `Axis Tests` {}
@@ -43,15 +44,15 @@ extension `Axis Tests` {
             #expect(axis.perpendicular == Axis<2>.perpendicular(of: axis))
         }
 
-        @Test(arguments: [0, 1, 2, 3])
-        func `Axis underlying values preserve their construction index`(value: Int) {
+        @Test(arguments: [UInt(0), 1, 2, 3])
+        func `Axis underlying values preserve their construction index`(value: UInt) {
             let axis: Axis<5>?
             do throws(Axis<5>.Error) {
-                axis = try Axis(value)
+                axis = try Axis(Ordinal(value)) as Axis<5>
             } catch {
                 axis = nil
             }
-            #expect(axis?.underlying == value)
+            #expect(axis?.underlying == Int(value))
         }
     }
 }
@@ -68,23 +69,23 @@ extension `Axis Tests` {
     @Suite
     struct `Axis construction accepts exactly the indices within its dimension` {
 
-        @Test(arguments: [0, 1, 2, 3, 4])
-        func `Axis construction preserves indices within the dimension`(value: Int) {
+        @Test(arguments: [UInt(0), 1, 2, 3, 4])
+        func `Axis construction preserves indices within the dimension`(value: UInt) {
             let axis: Axis<5>?
             do throws(Axis<5>.Error) {
-                axis = try Axis(value)
+                axis = try Axis(Ordinal(value)) as Axis<5>
             } catch {
                 axis = nil
             }
             #expect(axis != nil)
-            #expect(axis?.underlying == value)
+            #expect(axis?.underlying == Int(value))
         }
 
-        @Test(arguments: [-1, 5, 10])
-        func `Invalid axis construction leaves no axis value`(value: Int) {
+        @Test(arguments: [UInt(5), 10, UInt.max])
+        func `Invalid axis construction leaves no axis value`(value: UInt) {
             let axis: Axis<5>?
             do throws(Axis<5>.Error) {
-                axis = try Axis(value)
+                axis = try Axis(Ordinal(value)) as Axis<5>
             } catch {
                 axis = nil
             }
@@ -92,9 +93,9 @@ extension `Axis Tests` {
         }
 
         @Test
-        func `init throws outOfBounds for negative index`() {
-            #expect(throws: Axis<3>.Error.outOfBounds(-1)) {
-                _ = try Axis<3>(-1)
+        func `init throws outOfBounds for the largest ordinal`() {
+            #expect(throws: Axis<3>.Error.outOfBounds(Int.max)) {
+                _ = try Axis<3>(Ordinal(UInt.max))
             }
         }
 

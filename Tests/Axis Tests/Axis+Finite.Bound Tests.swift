@@ -43,8 +43,8 @@ extension `Axis+Finite.Bound Tests` {
         @Test
         func `finite bound rejects unchecked invalid axes`() {
             let bound = Finite.Bound<3>()
-            #expect(!bound.contains(Axis<3>(_unchecked: (), -1)))
-            #expect(!bound.contains(Axis<3>(_unchecked: (), 3)))
+            #expect(!bound.contains(Axis<3>(_unchecked: (), ordinal: Ordinal(UInt.max))))
+            #expect(!bound.contains(Axis<3>(_unchecked: (), ordinal: 3)))
         }
     }
 }

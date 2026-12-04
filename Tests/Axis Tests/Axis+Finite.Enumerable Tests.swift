@@ -28,35 +28,18 @@ extension `Axis+Finite.Enumerable Tests` {
             #expect(Axis<3>.tertiary.ordinal == 2)
         }
 
-        @Test(arguments: [0, 1, 2])
-        func `init from index creates correct axis`(index: Int) {
-            let axis: Axis<3>?
-            do throws(Axis<3>.Error) {
-                axis = try Axis(index)
-            } catch {
-                axis = nil
-            }
-            #expect(axis != nil)
-            #expect(axis?.underlying == index)
+        @Test(arguments: [UInt(0), 1, 2])
+        func `init from index creates correct axis`(index: UInt) throws {
+            let axis: Axis<3> = try Axis(Ordinal(index))
+            #expect(axis.underlying == Int(index))
         }
 
-        @Test(arguments: [0, 1, 2, 3])
-        func `Axis indices round trip through construction`(index: Int) {
-            let axis: Axis<4>?
-            do throws(Axis<4>.Error) {
-                axis = try Axis(index)
-            } catch {
-                axis = nil
-            }
-            #expect(axis != nil)
-            #expect(axis?.underlying == index)
-            let reconstructed: Axis<4>?
-            do throws(Axis<4>.Error) {
-                reconstructed = try Axis(axis!.underlying)
-            } catch {
-                reconstructed = nil
-            }
-            #expect(reconstructed?.underlying == axis?.underlying)
+        @Test(arguments: [UInt(0), 1, 2, 3])
+        func `Axis indices round trip through construction`(index: UInt) throws {
+            let axis: Axis<4> = try Axis(Ordinal(index))
+            #expect(axis.underlying == Int(index))
+            let reconstructed: Axis<4> = try Axis(axis.ordinal)
+            #expect(reconstructed == axis)
         }
     }
 }

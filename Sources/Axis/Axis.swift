@@ -6,16 +6,19 @@ public struct Axis<let N: Int>: Hashable, Comparable, Sendable {
     public let underlying: Int
 
     @inlinable
-    public init<Index: BinaryInteger>(_ index: Index) throws(Self.Error) {
-        guard let underlying = Int(exactly: index), underlying >= 0, underlying < N else {
-            throw .outOfBounds(Int(clamping: index))
+    public init(_ ordinal: Ordinal) throws(Self.Error) {
+        guard N > 0, ordinal.rawValue < UInt(N) else {
+            throw .outOfBounds(Int(clamping: ordinal.rawValue))
         }
-        self.underlying = underlying
+        self.underlying = Int(ordinal.rawValue)
     }
 
+    @available(*, deprecated, message: "rewrite: Axis.init(Ordinal(UInt(bitPattern: $0)))")
+    @_disfavoredOverload
     @inlinable
-    public init<Index: BinaryInteger>(_unchecked: Void, _ index: Index) {
-        self.underlying = Int(truncatingIfNeeded: index)
+    public init(_ underlying: Int) throws(Self.Error) {
+        guard underlying >= 0 else { throw .outOfBounds(underlying) }
+        try self.init(Ordinal(UInt(underlying)))
     }
 }
 
@@ -56,30 +59,34 @@ extension Axis {
     @inlinable
     public static var bound: Finite.Bound<N> { Finite.Bound() }
 
+    @available(*, deprecated, renamed: "bound")
+    @inlinable
+    public static var finiteBound: Finite.Bound<N> { bound }
+
     @inlinable
     public init?(ordinal: Ordinal) {
         guard N > 0, ordinal.rawValue < UInt(N) else { return nil }
-        self.init(_unchecked: (), ordinal.rawValue)
+        self.init(_unchecked: (), ordinal: ordinal)
     }
 }
 
 extension Axis where N == 1 {
 
     @inlinable
-    public static var primary: Self { Self(_unchecked: (), 0) }
+    public static var primary: Self { Self(_unchecked: (), ordinal: 0) }
 }
 
 extension Axis where N == 2 {
 
     @inlinable
-    public static var primary: Self { Self(_unchecked: (), 0) }
+    public static var primary: Self { Self(_unchecked: (), ordinal: 0) }
 
     @inlinable
-    public static var secondary: Self { Self(_unchecked: (), 1) }
+    public static var secondary: Self { Self(_unchecked: (), ordinal: 1) }
 
     @inlinable
     public static func perpendicular(of axis: Self) -> Self {
-        Self(_unchecked: (), 1 - axis.underlying)
+        Self(_unchecked: (), ordinal: Ordinal(UInt(1 - axis.underlying)))
     }
 
     @inlinable
@@ -91,28 +98,28 @@ extension Axis where N == 2 {
 extension Axis where N == 3 {
 
     @inlinable
-    public static var primary: Self { Self(_unchecked: (), 0) }
+    public static var primary: Self { Self(_unchecked: (), ordinal: 0) }
 
     @inlinable
-    public static var secondary: Self { Self(_unchecked: (), 1) }
+    public static var secondary: Self { Self(_unchecked: (), ordinal: 1) }
 
     @inlinable
-    public static var tertiary: Self { Self(_unchecked: (), 2) }
+    public static var tertiary: Self { Self(_unchecked: (), ordinal: 2) }
 }
 
 extension Axis where N == 4 {
 
     @inlinable
-    public static var primary: Self { Self(_unchecked: (), 0) }
+    public static var primary: Self { Self(_unchecked: (), ordinal: 0) }
 
     @inlinable
-    public static var secondary: Self { Self(_unchecked: (), 1) }
+    public static var secondary: Self { Self(_unchecked: (), ordinal: 1) }
 
     @inlinable
-    public static var tertiary: Self { Self(_unchecked: (), 2) }
+    public static var tertiary: Self { Self(_unchecked: (), ordinal: 2) }
 
     @inlinable
-    public static var quaternary: Self { Self(_unchecked: (), 3) }
+    public static var quaternary: Self { Self(_unchecked: (), ordinal: 3) }
 }
 
 #if !hasFeature(Embedded)
@@ -122,7 +129,7 @@ extension Axis where N == 4 {
             let container = try decoder.singleValueContainer()
             let value = try container.decode(Int.self)
             do throws(Self.Error) {
-                self = try Self(value)
+                self = try Self(Ordinal(UInt(bitPattern: value)))
             } catch {
                 throw DecodingError.dataCorrupted(
                     DecodingError.Context(
