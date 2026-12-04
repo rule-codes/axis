@@ -1,5 +1,4 @@
 import Axis
-import Axis_Test_Support
 import Cardinal
 import Finite
 import Ordinal

@@ -12,8 +12,6 @@ let package = Package(
     ],
     products: [
         .library(name: "Axis", targets: ["Axis"]),
-        .library(name: "Axis Foundation Integration", targets: ["Axis Foundation Integration"]),
-        .library(name: "Axis Test Support", targets: ["Axis Test Support"]),
         .library(name: "Axis Direction", targets: ["Axis Direction"]),
     ],
     traits: [
@@ -46,26 +44,10 @@ let package = Package(
             path: "Sources/Axis"
         ),
 
-        .target(
-            name: "Axis Foundation Integration",
-            dependencies: [
-                .target(name: "Axis")
-            ],
-            path: "Sources/Axis Foundation Integration"
-        ),
-        .target(
-            name: "Axis Test Support",
-            dependencies: [
-                .target(name: "Axis"),
-                .product(name: "Ordinal", package: "ordinal"),
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Axis Tests",
             dependencies: [
                 .target(name: "Axis"),
-                .target(name: "Axis Test Support"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Finite", package: "finite"),
                 .product(name: "Ordinal", package: "ordinal"),
