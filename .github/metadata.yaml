@@ -1,9 +1,0 @@
-description: "Orthogonal coordinate axes for Swift — a generic Axis over N dimensions with per-arity accessors."
-topics:
-  - primitives
-  - axis
-  - geometry
-homepage: "https://rule.codes"
-readme:
-  family: E
-class: atom
