@@ -1,6 +1,6 @@
 # axis
 
-Use this package when a value must name one coordinate axis of an `N`-dimensional space by its index, so that an axis of a 2D space cannot be passed where a 3D axis is expected. Start from `Axis<N>`. For the positive or negative sense along an axis, use swift-direction instead.
+Use this package when a value must name one coordinate axis of an `N`-dimensional space by its index, so that an axis of a 2D space cannot be passed where a 3D axis is expected. Start from `Axis<N>`. For the positive or negative sense along an axis, use direction instead.
 
 ## Laws
 
