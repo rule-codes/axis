@@ -50,7 +50,7 @@
 
         @Test
         func `Axis init by hand`() {
-            Self.record("Axis.init(_:)", expected: 0) { Benchmark.consume(try? Axis<3>(Ordinal(2))) }
+            Self.record("Axis.init(_:)", expected: 0) { do { Benchmark.consume(try Axis<3>(Ordinal(2))) } catch { Benchmark.consume(0) } }
         }
 
         @Test

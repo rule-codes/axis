@@ -12,14 +12,6 @@ public struct Axis<let N: Int>: Hashable, Comparable, Sendable {
         }
         self.underlying = Int(ordinal.rawValue)
     }
-
-    @available(*, deprecated, message: "rewrite: Axis.init(Ordinal(UInt(bitPattern: $0)))")
-    @_disfavoredOverload
-    @inlinable
-    public init(_ underlying: Int) throws(Self.Error) {
-        guard underlying >= 0 else { throw .outOfBounds(underlying) }
-        try self.init(Ordinal(UInt(underlying)))
-    }
 }
 
 extension Axis {
@@ -58,10 +50,6 @@ extension Axis {
 extension Axis {
     @inlinable
     public static var bound: Finite.Bound<N> { Finite.Bound() }
-
-    @available(*, deprecated, renamed: "bound")
-    @inlinable
-    public static var finiteBound: Finite.Bound<N> { bound }
 
     @inlinable
     public init?(ordinal: Ordinal) {
