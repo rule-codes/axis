@@ -27,21 +27,6 @@ extension Axis {
     }
 
     @inlinable
-    public static func <= (lhs: Axis, rhs: Axis) -> Bool {
-        lhs.underlying <= rhs.underlying
-    }
-
-    @inlinable
-    public static func > (lhs: Axis, rhs: Axis) -> Bool {
-        lhs.underlying > rhs.underlying
-    }
-
-    @inlinable
-    public static func >= (lhs: Axis, rhs: Axis) -> Bool {
-        lhs.underlying >= rhs.underlying
-    }
-
-    @inlinable
     public func hash(into hasher: inout Hasher) {
         hasher.combine(underlying)
     }
