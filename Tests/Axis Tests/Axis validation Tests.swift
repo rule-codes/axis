@@ -16,6 +16,30 @@ extension `Axis validation Tests` {
             #expect(Array(Axis<0>.allCases).isEmpty)
         }
 
+        private typealias Negative = Axis<-1>
+
+        @Test(arguments: [UInt(0), 1, UInt(Int.max), UInt.max])
+        func `A negative dimension has no axis`(index: UInt) {
+            #expect(throws: Negative.Error.outOfBounds(Int(clamping: index))) {
+                try Negative(Ordinal(index))
+            }
+            #expect(Negative(ordinal: Ordinal(index)) == nil)
+            #expect(Negative.count == 0)
+            #expect(Array(Negative.allCases).isEmpty)
+        }
+
+        @Test(arguments: [UInt(0), 1, 2, UInt(Int.max), UInt(Int.max) + 1, UInt.max - 1, UInt.max])
+        func `An unchecked axis gives back the ordinal it was made from`(index: UInt) {
+            #expect(Axis<3>(_unchecked: (), ordinal: Ordinal(index)).ordinal == Ordinal(index))
+        }
+
+        @Test(arguments: [UInt(2), UInt(Int.max), UInt(Int.max) + 1, UInt(Int.max) + 2, UInt.max])
+        func `No perpendicular turns an unchecked index into an axis of the plane`(index: UInt) {
+            let axis = Axis<2>(_unchecked: (), ordinal: Ordinal(index))
+            #expect(!Axis<2>.bound.contains(axis.perpendicular))
+            #expect(axis.perpendicular.perpendicular == axis)
+        }
+
         @Test(arguments: [Int.min, -1, 3, Int.max])
         func `Decoding rejects an index outside the dimension`(index: Int) throws {
             let data = try JSONEncoder().encode(index)

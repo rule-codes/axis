@@ -1,0 +1,9 @@
+[
+  {
+    "place": "Sources/Axis/Axis.swift init unseen",
+    "digest": "b43c618ee1bc0127-cc3b8d9455ab04b9",
+    "claim": "safe",
+    "reason": "The place builds a case of DecodingError and runs no other code: the context is an initializer that stores the coding path of the decoder and the text of this line, which holds the decoded integer and N. Both take every value.",
+    "writer": 10057
+  }
+]

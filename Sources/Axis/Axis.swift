@@ -7,10 +7,10 @@ public struct Axis<let N: Int>: Hashable, Comparable, Sendable {
 
     @inlinable
     public init(_ ordinal: Ordinal) throws(Self.Error) {
-        guard N > 0, ordinal.rawValue < UInt(N) else {
+        guard ordinal.rawValue < Self.count.rawValue else {
             throw .outOfBounds(Int(clamping: ordinal.rawValue))
         }
-        self.underlying = Int(ordinal.rawValue)
+        self.init(_unchecked: (), ordinal: ordinal)
     }
 }
 
@@ -38,7 +38,7 @@ extension Axis {
 
     @inlinable
     public init?(ordinal: Ordinal) {
-        guard N > 0, ordinal.rawValue < UInt(N) else { return nil }
+        guard ordinal.rawValue < Self.count.rawValue else { return nil }
         self.init(_unchecked: (), ordinal: ordinal)
     }
 }
@@ -59,7 +59,7 @@ extension Axis where N == 2 {
 
     @inlinable
     public static func perpendicular(of axis: Self) -> Self {
-        Self(_unchecked: (), ordinal: Ordinal(UInt(1 - axis.underlying)))
+        Self(_unchecked: (), ordinal: Ordinal(UInt(bitPattern: 1 &- axis.underlying)))
     }
 
     @inlinable
