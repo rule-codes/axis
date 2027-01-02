@@ -95,7 +95,7 @@ extension `Axis Tests` {
         @Test
         func `init throws outOfBounds for the largest ordinal`() {
             #expect(throws: Axis<3>.Error.outOfBounds(Int.max)) {
-                _ = try Axis<3>(Ordinal(UInt.max))
+                _ = try Axis<3>(Ordinal.max)
             }
         }
 

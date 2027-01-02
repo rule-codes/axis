@@ -64,7 +64,7 @@ extension `Axis validation Tests` {
                 try Axis<3>(3)
             }
             #expect(throws: Axis<3>.Error.outOfBounds(Int.max)) {
-                try Axis<3>(Ordinal(UInt.max))
+                try Axis<3>(Ordinal.max)
             }
         }
 
